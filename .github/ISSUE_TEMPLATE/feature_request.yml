@@ -1,0 +1,49 @@
+name: 功能建议
+description: 新 App 支持、新消息类型或改进建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型
+      options:
+        - 新 App 支持
+        - 新消息类型
+        - 交互 / 设置改进
+        - 文档改进
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解决什么问题
+      placeholder: "抖音会话列表仍显示撤回预览，希望也隐藏"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的方案
+      description: 如果知道相关 hook 点或上游实现，请一并提供链接
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影响范围
+      description: 会影响哪些 App / 版本，是否可能增加检测面
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: check
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读 docs/ADAPTATION.md 与 CONTRIBUTING.md
+          required: true

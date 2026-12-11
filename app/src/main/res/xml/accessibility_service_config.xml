@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeWindowStateChanged|typeNotificationStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/a11y_service_desc"
+    android:notificationTimeout="200"
+    android:packageNames="com.tencent.mm,com.tencent.mobileqq,com.tencent.tim,com.ss.android.ugc.aweme,my.maya.android"
+    android:settingsActivity="com.arecall.one.ui.MainActivity" />

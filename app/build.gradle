@@ -1,0 +1,33 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.arecall.one"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.arecall.one"
+        minSdk 26
+        targetSdk 35
+        versionCode 10
+        versionName "1.6.2"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Xposed API：仅编译期依赖；免 Root 模式下运行时不会加载此包
+    compileOnly "de.robv.android.xposed:api:82"
+}

@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+build/
+app/build/
+gradle-app.setting
+.gradle-cache/
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+captures/
+.externalNativeBuild/
+.cxx/
+navigation-editor/
+
+# Signing keys (never commit private keys)
+*.jks
+*.keystore
+keystore.properties
+*.pepk
+*.p12
+*.pfx
+
+# Build artifacts & OS temp files
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+*.apk
+*.idsig
+*.apk.bak
+tmp/
+out/
+jadx-out/
+decompiled/
+
+# Release APKs are intentionally published in this repository
+!dist/
+!dist/*.apk
+!dist/*.apk.idsig

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用教程
+    url: https://github.com/<你的用户名>/AntiRecallOne/blob/main/docs/USAGE.md
+    about: 编译、签名、安装、作用域配置与排错
+  - name: 新版本适配指南
+    url: https://github.com/<你的用户名>/AntiRecallOne/blob/main/docs/ADAPTATION.md
+    about: 目标 App 更新后怎么找新锚点
+  - name: 兼容性矩阵
+    url: https://github.com/<你的用户名>/AntiRecallOne/blob/main/docs/COMPATIBILITY.md
+    about: 先确认你的版本是否在支持范围内

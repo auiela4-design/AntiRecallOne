@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">防撤回合一</string>
+    <string name="xposed_desc">微信 / QQ / 抖音防撤回合一（支持免 Root 通知监听 + 无障碍实时存档）。</string>
+    <string name="a11y_service_label">防撤回合一 · 聊天消息监测</string>
+    <string name="a11y_service_desc">仅在微信、QQ/TIM、抖音/多闪界面运行，用于在本地缓存聊天文本并识别撤回消息，不联网、不上传任何数据。</string>
+</resources>

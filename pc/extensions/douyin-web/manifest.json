@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "AntiRecallOne · 抖音网页版私信防撤回",
+  "version": "1.0.0",
+  "description": "在本地实时保留抖音网页版私信中已被撤回的消息内容，并在聊天窗口原位高亮显示（纯本地运行，零网络上传）。",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "AntiRecallOne 抖音防撤回",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.douyin.com/*",
+        "https://creator.douyin.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

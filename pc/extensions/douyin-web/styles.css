@@ -1,0 +1,35 @@
+.aro-recalled-card {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #881337;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 340px;
+  word-break: break-word;
+  box-shadow: 0 2px 6px rgba(244, 63, 94, 0.08);
+}
+
+.aro-recalled-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #e11d48;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.aro-recalled-img {
+  display: block;
+  margin-top: 6px;
+  max-width: 220px;
+  max-height: 180px;
+  border-radius: 6px;
+  border: 1px solid #fda4af;
+}

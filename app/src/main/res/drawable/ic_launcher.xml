@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 圆角靛蓝底盘 -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M24,8L84,8A16,16 0,0 1,100 24L100,84A16,16 0,0 1,84 100L24,100A16,16 0,0 1,8 84L8,24A16,16 0,0 1,24 8z" />
+    <!-- 内部高光装饰层 -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M24,8L84,8A16,16 0,0 1,100 24L100,46Q54,60 8,46L8,24A16,16 0,0 1,24 8z" />
+    <!-- 聊天气泡轮廓 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,30L78,30A8,8 0,0 1,86 38L86,64A8,8 0,0 1,78 72L48,72L34,83L34,72L30,72A8,8 0,0 1,22 64L22,38A8,8 0,0 1,30 30z" />
+    <!-- 防撤回逆时针回溯箭头 -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M50,41L41,49L50,57L50,52L60,52A5,5 0,0 1,65 57L65,60L70,60L70,57A10,10 0,0 0,60 47L50,47z" />
+</vector>

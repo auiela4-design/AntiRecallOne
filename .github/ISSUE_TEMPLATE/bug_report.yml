@@ -1,0 +1,87 @@
+name: Bug 反馈
+description: 某个 App 的防撤回失效、崩溃或行为异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请只操作你自己的设备与账号，日志里记得打码账号、手机号等个人信息。
+        版本适配问题请优先附上日志，见 docs/ADAPTATION.md。
+
+  - type: dropdown
+    id: target
+    attributes:
+      label: 出问题的目标
+      options:
+        - 微信
+        - QQ
+        - 抖音
+        - 多闪
+        - 模块 App / 设置页
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: 目标 App 版本
+      placeholder: "例如 微信 8.0.69 / QQ 9.2.60 (13010) / 抖音 40.7.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统
+      placeholder: "例如 Pixel 8 / Android 15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: framework
+    attributes:
+      label: 运行框架
+      options:
+        - LSPosed (root)
+        - LSPatch
+        - NPatch
+        - 仅通知兜底
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 期望什么、实际发生了什么
+      placeholder: "好友撤回后原消息仍被替换成撤回提示"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: `adb logcat -s AntiRecallOne -v threadtime` 的输出，请打码个人信息
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 是否改过开关、是否刚升级过 App、作用域是否勾选等

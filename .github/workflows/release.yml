@@ -1,0 +1,56 @@
+name: Publish Release Assets
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish GitHub Release with APK, Windows EXE, and Browser Extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ -z "$TAG" ] || [ "$TAG" = "main" ]; then
+            TAG="v1.6.2"
+          fi
+
+          APK_FILE="dist/arecallone-${TAG}.apk"
+          if [ ! -f "$APK_FILE" ]; then
+            APK_FILE="$(ls -1 dist/arecallone-v*.apk | sort -V | tail -n 1)"
+          fi
+
+          ASSETS=()
+          [ -f "$APK_FILE" ] && ASSETS+=("$APK_FILE")
+          [ -f "pc/dist/AntiRecallOnePC.exe" ] && ASSETS+=("pc/dist/AntiRecallOnePC.exe")
+          [ -f "pc/dist/douyin-web-extension.zip" ] && ASSETS+=("pc/dist/douyin-web-extension.zip")
+
+          cat > /tmp/release_notes.md <<'EOF'
+          ## AntiRecallOne 全平台发行版（Windows 极简桌面版 + 内核防撤回 + Android + 抖音插件）
+
+          ### 包含附件
+          1. **Windows 桌面端 (`AntiRecallOnePC.exe`)**：全新极简高审美桌面 UI（侧栏导航 + 圆角卡片 + 现代开关 + 异步扫描缓存 + 一键管理员重启），内置开源 [RevokeMsgPatcher](https://github.com/huiyadanli/RevokeMsgPatcher) 特征码引擎，支持 **微信 4.x (`Weixin.dll`) / 微信 3.x (`WeChatWin.dll`) / QQNT (`wrapper.node`)** 原生防撤回与可选多开，支持一键云端更新规则、`.aro.bak` 自动备份与一键还原，同时保留抖音实时监听与撤回保险库。
+          2. **Android 手机端 (`arecallone-v1.6.2.apk`)**：免 Root 优先，覆盖微信 / QQ / TIM / 抖音 / 多闪文字、图片、文件防撤回与 QQ 闪照转图片；已彻底修复通知消失误报为「疑似撤回」的问题，支持直接覆盖安装。
+          3. **抖音网页版浏览器插件 (`douyin-web-extension.zip`)**：Chrome / Edge Manifest V3 纯本地扩展，在 `douyin.com` 私信撤回位置原位高亮保留原文与图片。
+
+          > 详细安装与使用教程请参见仓库根目录 `README.md`、`docs/TUTORIAL.md` 与 `pc/README.md`。
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+            gh release edit "$TAG" --title "AntiRecallOne ${TAG} (Android + Windows PC + 抖音插件)" --notes-file /tmp/release_notes.md
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --title "AntiRecallOne ${TAG} (Android + Windows PC + 抖音插件)" \
+              --notes-file /tmp/release_notes.md
+          fi
