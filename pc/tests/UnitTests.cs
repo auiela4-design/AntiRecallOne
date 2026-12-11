@@ -136,7 +136,11 @@ class UnitTests
             File.WriteAllBytes(fakeDll, origDll);
 
             PatchEngine pe = new PatchEngine(Path.Combine(tmpPatchRoot, "data"));
-            string realPatchJsonPath = @"C:\Users\axxx1\.gemini\antigravity\scratch\AntiRecallOne-PC\data\patch.json";
+            string realPatchJsonPath = Path.Combine(Directory.GetCurrentDirectory(), "data", "patch.json");
+            if (!File.Exists(realPatchJsonPath))
+            {
+                realPatchJsonPath = Path.Combine(Directory.GetCurrentDirectory(), "pc", "data", "patch.json");
+            }
             pe.LoadFromJsonString(File.ReadAllText(realPatchJsonPath));
 
             PatchInspectResult ins1 = pe.Inspect("Weixin", fakeInstall);

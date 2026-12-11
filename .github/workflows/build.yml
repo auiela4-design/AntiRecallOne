@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,16 +23,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept SDK licenses and install platform
+      - name: Set up preinstalled Android SDK & install platform 35
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Generate local.properties
-        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMGR="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMGR" ]; then
+            SDKMGR="$(find "$SDK_DIR/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          yes | "$SDKMGR" --sdk_root="$SDK_DIR" --licenses > /dev/null || true
+          "$SDKMGR" --sdk_root="$SDK_DIR" "platforms;android-35" "build-tools;35.0.0"
+          echo "sdk.dir=$SDK_DIR" > local.properties
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -47,4 +47,47 @@ jobs:
         with:
           name: arecallone-unsigned
           path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  build-pc:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Windows PC EXE and browser extension
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\pc\build.ps1
+
+      - name: Run PC unit tests & EXE self-check
+        shell: pwsh
+        run: |
+          $fw = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
+          $testExe = Join-Path $env:TEMP "AntiRecallOnePC_UnitTests.exe"
+          & "$fw\csc.exe" /nologo /target:exe /utf8output "/out:$testExe" `
+            "/reference:$fw\System.dll" "/reference:$fw\System.Core.dll" "/reference:$fw\System.Web.Extensions.dll" `
+            "/reference:$fw\WPF\UIAutomationClient.dll" "/reference:$fw\WPF\UIAutomationTypes.dll" "/reference:$fw\WPF\WindowsBase.dll" `
+            ".\pc\src\Models.cs" ".\pc\src\StorageManager.cs" ".\pc\src\FileWatcherService.cs" `
+            ".\pc\src\UiAutomationMonitor.cs" ".\pc\src\PatchEngine.cs" ".\pc\tests\UnitTests.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $testExe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item -Force $testExe -ErrorAction SilentlyContinue
+          & ".\pc\dist\AntiRecallOnePC.exe" --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate Douyin Web extension
+        shell: pwsh
+        run: |
+          node -e "const fs = require('fs'); const m = JSON.parse(fs.readFileSync('pc/extensions/douyin-web/manifest.json','utf8')); if (m.manifest_version !== 3) process.exit(1); console.log('Manifest OK:', m.name, m.version);"
+          node --check pc/extensions/douyin-web/content.js
+          node --check pc/extensions/douyin-web/popup.js
+
+      - name: Upload Windows PC artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: antirecallone-pc
+          path: |
+            pc/dist/AntiRecallOnePC.exe
+            pc/dist/douyin-web-extension.zip
           if-no-files-found: error
